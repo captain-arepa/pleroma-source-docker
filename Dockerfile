@@ -30,6 +30,8 @@ WORKDIR /tmp
 
 RUN git clone --depth 1 --branch "${PleromaRef}" "${PleromaRepo}" /opt/pleroma
 
+RUN perl -0pi -e 's/first_locale = Enum\.at\(locales, 0, Gettext\.get_locale\(\)\)/default_locale = Pleroma.Web.Gettext.locale_or_default(System.get_env("PLEROMA_DEFAULT_LOCALE", Gettext.get_locale()))\n    first_locale = Enum.at(locales, 0, default_locale)/' /opt/pleroma/lib/pleroma/web/plugs/set_locale_plug.ex
+
 WORKDIR /opt/pleroma
 
 RUN mix local.hex --force \

@@ -15,6 +15,7 @@ It builds a container from the Pleroma source repository, runs PostgreSQL in a s
 ## Setup Variables
 
 The setup command reads its values from environment variables. At minimum, set `PLEROMA_HOSTNAME` and `POSTGRES_PASSWORD`. If you want the setup command to create the first admin user automatically, set `PLEROMA_BOOTSTRAP_ADMIN=Y` together with `PLEROMA_ADMIN_USERNAME` and `PLEROMA_ADMIN_USER_EMAIL`.
+The setup command reads its values from environment variables. At minimum, set `PLEROMA_HOSTNAME`, `PLEROMA_DEFAULT_LOCALE`, and `POSTGRES_PASSWORD`. If you want the setup command to create the first admin user automatically, set `PLEROMA_BOOTSTRAP_ADMIN=Y` together with `PLEROMA_ADMIN_USERNAME` and `PLEROMA_ADMIN_USER_EMAIL`.
 
 ## What The Stack Does
 
