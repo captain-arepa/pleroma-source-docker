@@ -7,7 +7,7 @@ services:
       POSTGRES_USER: ${POSTGRES_USER:-pleroma}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-pleroma}
     volumes:
-      - postgres_data:/var/lib/postgresql/data
+      - ./postgres_data:/var/lib/postgresql/data
     healthcheck:
       test:
         ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-pleroma} -d ${POSTGRES_DB:-pleroma}"]
@@ -49,8 +49,8 @@ services:
     ports:
       - "4000:4000"
     volumes:
-      - pleroma_config:/opt/pleroma/config
-      - pleroma_data:/var/lib/pleroma
+      - ./pleroma_config:/opt/pleroma/config
+      - ./pleroma_data:/var/lib/pleroma
 
 volumes:
   postgres_data:

@@ -1,1 +1,4 @@
 .env
+/postgres_data
+/pleroma_config
+/pleroma_data
