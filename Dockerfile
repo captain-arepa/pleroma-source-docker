@@ -1,0 +1,49 @@
+FROM hexpm/elixir:1.18.4-erlang-25.0.4-debian-bookworm-20260803-slim
+
+ARG DEBIAN_FRONTEND=noninteractive
+ARG PleromaRepo=https://git.pleroma.social/pleroma/pleroma.git
+ARG PleromaRef=stable
+
+ENV MIX_ENV=prod \
+	ERL_AFLAGS="+A 4" \
+	HOME=/var/lib/pleroma
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+	build-essential \
+	ca-certificates \
+	cmake \
+	curl \
+	git \
+	libmagic-dev \
+	libssl-dev \
+	postgresql-client \
+	&& rm -rf /var/lib/apt/lists/*
+
+RUN useradd --system --create-home --home-dir /var/lib/pleroma --shell /usr/sbin/nologin pleroma \
+	&& mkdir -p /opt/pleroma /var/lib/pleroma \
+	&& chown -R pleroma:pleroma /opt/pleroma /var/lib/pleroma
+
+USER pleroma
+
+WORKDIR /tmp
+
+RUN git clone --depth 1 --branch "${PleromaRef}" "${PleromaRepo}" /opt/pleroma
+
+WORKDIR /opt/pleroma
+
+RUN mix local.hex --force \
+	&& mix local.rebar --force \
+	&& mix deps.get \
+	&& mix compile
+
+COPY --chown=pleroma:pleroma docker-entrypoint.sh /usr/local/bin/docker-entrypoint.sh
+COPY --chown=pleroma:pleroma docker-setup.sh /usr/local/bin/docker-setup.sh
+RUN chmod +x /usr/local/bin/docker-entrypoint.sh
+RUN chmod +x /usr/local/bin/docker-setup.sh
+
+EXPOSE 4000
+
+VOLUME ["/opt/pleroma/config", "/var/lib/pleroma"]
+
+ENTRYPOINT ["/usr/local/bin/docker-entrypoint.sh"]
+CMD ["mix", "phx.server"]

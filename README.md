@@ -1,1 +1,35 @@
-Pleroma Docker
+# Pleroma Docker
+
+This repository is a Docker-first route for a from-source Pleroma install based on the Debian instructions.
+
+It builds a container from the Pleroma source repository, runs PostgreSQL in a second container, and keeps the generated config and data in Docker volumes.
+
+## First Run
+
+1. Copy [.env.example](.env.example) to `.env` and set your domain plus database password.
+2. Build the image with `docker compose build`.
+3. Start PostgreSQL with `docker compose up -d db`.
+4. Run `docker compose run --rm pleroma setup` to generate the config, create the database, run migrations, and optionally create the first admin user.
+5. Start the full stack with `docker compose up -d`.
+
+## Setup Variables
+
+The setup command reads its values from environment variables. At minimum, set `PLEROMA_HOSTNAME` and `POSTGRES_PASSWORD`. If you want the setup command to create the first admin user automatically, also set `PLEROMA_ADMIN_USERNAME` and `PLEROMA_ADMIN_USER_EMAIL`.
+
+## What The Stack Does
+
+- `db` provides PostgreSQL.
+- `pleroma` clones the source tree, installs dependencies, compiles the app, and runs migrations before starting Phoenix.
+- `setup` is handled by the same container image and can generate the initial config non-interactively.
+- `pleroma_config` stores the generated configuration.
+- `pleroma_data` stores uploads and application data.
+
+## After Startup
+
+Create your first admin user with:
+
+```sh
+docker compose exec pleroma mix pleroma.user new <username> <email> --admin
+```
+
+If you want, the next step can be adding a reverse proxy container or an nginx config that sits in front of Pleroma.

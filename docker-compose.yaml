@@ -1,0 +1,58 @@
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-pleroma}
+      POSTGRES_USER: ${POSTGRES_USER:-pleroma}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-pleroma}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test:
+        ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-pleroma} -d ${POSTGRES_DB:-pleroma}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  pleroma:
+    build:
+      context: .
+      args:
+        PleromaRepo: ${PLEROMA_REPO:-https://git.pleroma.social/pleroma/pleroma.git}
+        PleromaRef: ${PLEROMA_REF:-stable}
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      PLEROMA_HOSTNAME: ${PLEROMA_HOSTNAME:-pleroma.example.com}
+      PLEROMA_INSTANCE_NAME: ${PLEROMA_INSTANCE_NAME:-Pleroma}
+      PLEROMA_ADMIN_EMAIL: ${PLEROMA_ADMIN_EMAIL:-}
+      PLEROMA_NOTIFY_EMAIL: ${PLEROMA_NOTIFY_EMAIL:-}
+      PLEROMA_DB_HOST: ${PLEROMA_DB_HOST:-db}
+      POSTGRES_DB: ${POSTGRES_DB:-pleroma}
+      POSTGRES_USER: ${POSTGRES_USER:-pleroma}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-pleroma}
+      PLEROMA_LISTEN_IP: ${PLEROMA_LISTEN_IP:-0.0.0.0}
+      PLEROMA_LISTEN_PORT: ${PLEROMA_LISTEN_PORT:-4000}
+      PLEROMA_INDEXABLE: ${PLEROMA_INDEXABLE:-Y}
+      PLEROMA_DB_CONFIGURABLE: ${PLEROMA_DB_CONFIGURABLE:-Y}
+      PLEROMA_UPLOADS_DIR: ${PLEROMA_UPLOADS_DIR:-/var/lib/pleroma/uploads}
+      PLEROMA_STATIC_DIR: ${PLEROMA_STATIC_DIR:-/var/lib/pleroma/static}
+      PLEROMA_STRIP_UPLOADS_LOCATION: ${PLEROMA_STRIP_UPLOADS_LOCATION:-N}
+      PLEROMA_READ_UPLOADS_DESCRIPTION: ${PLEROMA_READ_UPLOADS_DESCRIPTION:-Y}
+      PLEROMA_ANONYMIZE_UPLOADS: ${PLEROMA_ANONYMIZE_UPLOADS:-N}
+      PLEROMA_DEDUPE_UPLOADS: ${PLEROMA_DEDUPE_UPLOADS:-N}
+      PLEROMA_ADMIN_USERNAME: ${PLEROMA_ADMIN_USERNAME:-}
+      PLEROMA_ADMIN_USER_EMAIL: ${PLEROMA_ADMIN_USER_EMAIL:-}
+    ports:
+      - "4000:4000"
+    volumes:
+      - pleroma_config:/opt/pleroma/config
+      - pleroma_data:/var/lib/pleroma
+
+volumes:
+  postgres_data:
+  pleroma_config:
+  pleroma_data:
