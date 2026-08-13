@@ -1,0 +1,28 @@
+FROM node:20-bookworm-slim AS builder
+
+ARG PleromaFeRepo=https://git.pleroma.social/pleroma/pleroma-fe.git
+ARG PleromaFeRef=develop
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+	ca-certificates \
+	git \
+	&& rm -rf /var/lib/apt/lists/*
+
+WORKDIR /tmp
+
+RUN git clone --depth 1 --branch "${PleromaFeRef}" "${PleromaFeRepo}" /opt/pleroma-fe
+
+WORKDIR /opt/pleroma-fe
+
+RUN corepack enable \
+	&& yarn install --frozen-lockfile \
+	&& yarn build
+
+FROM nginx:1.27-alpine
+
+COPY frontend-nginx.conf /etc/nginx/conf.d/default.conf
+COPY --from=builder /opt/pleroma-fe/dist /usr/share/nginx/html
+
+EXPOSE 80
+
+CMD ["nginx", "-g", "daemon off;"]

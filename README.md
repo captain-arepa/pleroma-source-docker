@@ -12,15 +12,25 @@ It builds a container from the Pleroma source repository, runs PostgreSQL in a s
 4. Run `docker compose run --rm pleroma setup` to generate the config, create the database, run migrations, and optionally create the first admin user.
 5. Start the full stack with `docker compose up -d`.
 
+## Optional Frontend
+
+If you want a custom Pleroma-FE build, set `PLEROMA_FE_REPO` and `PLEROMA_FE_REF`, then start the optional frontend profile with:
+
+```sh
+docker compose --profile frontend up -d frontend
+```
+
+The frontend container builds the selected Pleroma-FE repo/ref and serves the static output on port `8080`.
+
 ## Setup Variables
 
-The setup command reads its values from environment variables. At minimum, set `PLEROMA_HOSTNAME` and `POSTGRES_PASSWORD`. If you want the setup command to create the first admin user automatically, set `PLEROMA_BOOTSTRAP_ADMIN=Y` together with `PLEROMA_ADMIN_USERNAME` and `PLEROMA_ADMIN_USER_EMAIL`.
 The setup command reads its values from environment variables. At minimum, set `PLEROMA_HOSTNAME`, `PLEROMA_DEFAULT_LOCALE`, and `POSTGRES_PASSWORD`. If you want the setup command to create the first admin user automatically, set `PLEROMA_BOOTSTRAP_ADMIN=Y` together with `PLEROMA_ADMIN_USERNAME` and `PLEROMA_ADMIN_USER_EMAIL`.
 
 ## What The Stack Does
 
 - `db` provides PostgreSQL.
 - `pleroma` clones the source tree, installs dependencies, compiles the app, and runs migrations before starting Phoenix.
+- `frontend` optionally builds and serves a custom Pleroma-FE instance.
 - `setup` is handled by the same container image and can generate the initial config non-interactively.
 - `pleroma_config` stores the generated configuration.
 - `pleroma_data` stores uploads and application data.
