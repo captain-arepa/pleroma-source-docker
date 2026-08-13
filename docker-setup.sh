@@ -21,6 +21,10 @@ bootstrap_admin=${PLEROMA_BOOTSTRAP_ADMIN:-N}
 
 mkdir -p config
 
+if [ -d /tmp/pleroma-default-config ]; then
+    cp -n /tmp/pleroma-default-config/*.exs config/
+fi
+
 if [ ! -f config/prod.secret.exs ]; then
     mix local.hex --force >/dev/null
     mix local.rebar --force >/dev/null
@@ -45,7 +49,6 @@ if [ ! -f config/prod.secret.exs ]; then
         --read-uploads-description "${PLEROMA_READ_UPLOADS_DESCRIPTION:-Y}" \
         --anonymize-uploads "${PLEROMA_ANONYMIZE_UPLOADS:-N}" \
         --dedupe-uploads "${PLEROMA_DEDUPE_UPLOADS:-N}" \
-        --skip-release-env
 
     if [ -n "$admin_email" ]; then
     set -- "$@" --admin-email "$admin_email"

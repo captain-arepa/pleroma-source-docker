@@ -16,6 +16,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 	git \
 	libmagic-dev \
 	libssl-dev \
+	gosu \
 	postgresql-client \
 	&& rm -rf /var/lib/apt/lists/*
 
@@ -36,10 +37,15 @@ RUN mix local.hex --force \
 	&& mix deps.get \
 	&& mix compile
 
+RUN mkdir -p /tmp/pleroma-default-config \
+	&& cp /opt/pleroma/config/*.exs /tmp/pleroma-default-config/
+
 COPY --chown=pleroma:pleroma docker-entrypoint.sh /usr/local/bin/docker-entrypoint.sh
 COPY --chown=pleroma:pleroma docker-setup.sh /usr/local/bin/docker-setup.sh
 RUN chmod +x /usr/local/bin/docker-entrypoint.sh
 RUN chmod +x /usr/local/bin/docker-setup.sh
+
+USER root
 
 EXPOSE 4000
 
