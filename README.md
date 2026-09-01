@@ -9,7 +9,7 @@ It builds a container from the Pleroma source repository, runs PostgreSQL in a s
 1. Copy [.env.example](.env.example) to `.env` and set your domain plus database password.
 2. Build the image with `docker compose build`.
 3. Start PostgreSQL with `docker compose up -d db`.
-4. Run `docker compose run --rm pleroma setup` to generate the config, create the database, run migrations, and optionally create the first admin user.
+4. Run `docker compose run --rm pleroma setup` to generate the config, create the database, run migrations, seed in-database configuration when `PLEROMA_DB_CONFIGURABLE=Y`, and optionally create the first admin user.
 5. Start the full stack with `docker compose up -d`.
 
 ## Optional Frontend
@@ -41,6 +41,8 @@ There is a minimal example policy in [pleroma_modules/noop_policy.ex](pleroma_mo
 ## Setup Variables
 
 The setup command reads its values from environment variables. At minimum, set `PLEROMA_HOSTNAME`, `PLEROMA_DEFAULT_LOCALE`, and `POSTGRES_PASSWORD`. If you want the setup command to create the first admin user automatically, set `PLEROMA_BOOTSTRAP_ADMIN=Y` together with `PLEROMA_ADMIN_USERNAME` and `PLEROMA_ADMIN_USER_EMAIL`.
+
+If `PLEROMA_DB_CONFIGURABLE=Y`, the first-run setup also imports the generated config into Pleroma's ConfigDB so the AdminFE can manage it immediately after startup.
 
 ## What The Stack Does
 

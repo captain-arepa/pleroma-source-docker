@@ -14,6 +14,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 	cmake \
 	curl \
 	git \
+	libimage-exiftool-perl \
 	libmagic-dev \
 	libssl-dev \
 	gosu \

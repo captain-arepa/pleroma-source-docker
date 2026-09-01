@@ -18,6 +18,13 @@ static_dir=${PLEROMA_STATIC_DIR:-/var/lib/pleroma/static}
 admin_user=${PLEROMA_ADMIN_USERNAME:-}
 admin_user_email=${PLEROMA_ADMIN_USER_EMAIL:-}
 bootstrap_admin=${PLEROMA_BOOTSTRAP_ADMIN:-N}
+seed_config_db=N
+indexable_flag=$(printf '%s' "${PLEROMA_INDEXABLE:-Y}" | tr '[:upper:]' '[:lower:]')
+db_configurable_flag=$(printf '%s' "${PLEROMA_DB_CONFIGURABLE:-Y}" | tr '[:upper:]' '[:lower:]')
+strip_uploads_location_flag=$(printf '%s' "${PLEROMA_STRIP_UPLOADS_LOCATION:-N}" | tr '[:upper:]' '[:lower:]')
+read_uploads_description_flag=$(printf '%s' "${PLEROMA_READ_UPLOADS_DESCRIPTION:-Y}" | tr '[:upper:]' '[:lower:]')
+anonymize_uploads_flag=$(printf '%s' "${PLEROMA_ANONYMIZE_UPLOADS:-N}" | tr '[:upper:]' '[:lower:]')
+dedupe_uploads_flag=$(printf '%s' "${PLEROMA_DEDUPE_UPLOADS:-N}" | tr '[:upper:]' '[:lower:]')
 
 mkdir -p config
 
@@ -39,16 +46,16 @@ if [ ! -f config/prod.secret.exs ]; then
         --dbuser "$db_user" \
         --dbpass "$db_pass" \
         --rum N \
-        --indexable "${PLEROMA_INDEXABLE:-Y}" \
-        --db-configurable "${PLEROMA_DB_CONFIGURABLE:-Y}" \
+        --indexable "$indexable_flag" \
+        --db-configurable "$db_configurable_flag" \
         --uploads-dir "$uploads_dir" \
         --static-dir "$static_dir" \
         --listen-ip "$listen_ip" \
         --listen-port "$listen_port" \
-        --strip-uploads-location "${PLEROMA_STRIP_UPLOADS_LOCATION:-N}" \
-        --read-uploads-description "${PLEROMA_READ_UPLOADS_DESCRIPTION:-Y}" \
-        --anonymize-uploads "${PLEROMA_ANONYMIZE_UPLOADS:-N}" \
-        --dedupe-uploads "${PLEROMA_DEDUPE_UPLOADS:-N}" \
+        --strip-uploads-location "$strip_uploads_location_flag" \
+        --read-uploads-description "$read_uploads_description_flag" \
+        --anonymize-uploads "$anonymize_uploads_flag" \
+        --dedupe-uploads "$dedupe_uploads_flag" \
 
     if [ -n "$admin_email" ]; then
     set -- "$@" --admin-email "$admin_email"
@@ -62,10 +69,18 @@ if [ ! -f config/prod.secret.exs ]; then
     "$@"
 
     mv config/generated_config.exs config/prod.secret.exs
+
+    if [ "$db_configurable_flag" = "y" ]; then
+        seed_config_db=Y
+    fi
 fi
 
 mix ecto.create || true
 mix ecto.migrate
+
+if [ "$seed_config_db" = "Y" ]; then
+    mix pleroma.config migrate_to_db
+fi
 
 if [ "$bootstrap_admin" = "Y" ]; then
     if [ -z "$admin_user" ] || [ -z "$admin_user_email" ]; then
