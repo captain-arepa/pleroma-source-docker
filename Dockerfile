@@ -47,6 +47,8 @@ RUN mkdir -p /tmp/pleroma-default-config \
 RUN mkdir -p /opt/pleroma/instance/modules \
 	&& chown -R pleroma:pleroma /opt/pleroma/instance
 
+RUN git config --global --add safe.directory /opt/pleroma
+
 COPY --chown=pleroma:pleroma docker-entrypoint.sh /usr/local/bin/docker-entrypoint.sh
 COPY --chown=pleroma:pleroma docker-setup.sh /usr/local/bin/docker-setup.sh
 RUN chmod +x /usr/local/bin/docker-entrypoint.sh
