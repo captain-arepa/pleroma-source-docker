@@ -25,7 +25,7 @@ services:
       args:
         PleromaRepo: ${PLEROMA_REPO:-https://git.pleroma.social/pleroma/pleroma.git}
         PleromaRef: ${PLEROMA_REF:-stable}
-    restart: unless-stopped
+    restart: "no"
     depends_on:
       db:
         condition: service_healthy
@@ -54,6 +54,48 @@ services:
       PLEROMA_ADMIN_USER_EMAIL: ${PLEROMA_ADMIN_USER_EMAIL:-}
     ports:
       - "4000:4000"
+    volumes:
+      - ./pleroma_config:/opt/pleroma/config
+      - ./pleroma_modules:${PLEROMA_MODULES_DIR:-/opt/pleroma/instance/modules}
+      - ./pleroma_uploads:${PLEROMA_UPLOADS_DIR:-/var/lib/pleroma/uploads}
+      - ./pleroma_static:${PLEROMA_STATIC_DIR:-/var/lib/pleroma/static}
+
+  setup:
+    build:
+      context: .
+      args:
+        PleromaRepo: ${PLEROMA_REPO:-https://git.pleroma.social/pleroma/pleroma.git}
+        PleromaRef: ${PLEROMA_REF:-stable}
+    restart: "no"
+    profiles:
+      - setup
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      PLEROMA_HOSTNAME: ${PLEROMA_HOSTNAME:-pleroma.example.com}
+      PLEROMA_INSTANCE_NAME: ${PLEROMA_INSTANCE_NAME:-Pleroma}
+      PLEROMA_DEFAULT_LOCALE: ${PLEROMA_DEFAULT_LOCALE:-en}
+      PLEROMA_MODULES_DIR: ${PLEROMA_MODULES_DIR:-/opt/pleroma/instance/modules}
+      PLEROMA_ADMIN_EMAIL: ${PLEROMA_ADMIN_EMAIL:-}
+      PLEROMA_NOTIFY_EMAIL: ${PLEROMA_NOTIFY_EMAIL:-}
+      PLEROMA_DB_HOST: ${PLEROMA_DB_HOST:-db}
+      POSTGRES_DB: ${POSTGRES_DB:-pleroma}
+      POSTGRES_USER: ${POSTGRES_USER:-pleroma}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-pleroma}
+      PLEROMA_LISTEN_IP: ${PLEROMA_LISTEN_IP:-0.0.0.0}
+      PLEROMA_LISTEN_PORT: ${PLEROMA_LISTEN_PORT:-4000}
+      PLEROMA_INDEXABLE: ${PLEROMA_INDEXABLE:-Y}
+      PLEROMA_DB_CONFIGURABLE: ${PLEROMA_DB_CONFIGURABLE:-Y}
+      PLEROMA_UPLOADS_DIR: ${PLEROMA_UPLOADS_DIR:-/var/lib/pleroma/uploads}
+      PLEROMA_STATIC_DIR: ${PLEROMA_STATIC_DIR:-/var/lib/pleroma/static}
+      PLEROMA_STRIP_UPLOADS_LOCATION: ${PLEROMA_STRIP_UPLOADS_LOCATION:-N}
+      PLEROMA_READ_UPLOADS_DESCRIPTION: ${PLEROMA_READ_UPLOADS_DESCRIPTION:-Y}
+      PLEROMA_ANONYMIZE_UPLOADS: ${PLEROMA_ANONYMIZE_UPLOADS:-N}
+      PLEROMA_DEDUPE_UPLOADS: ${PLEROMA_DEDUPE_UPLOADS:-N}
+      PLEROMA_ADMIN_USERNAME: ${PLEROMA_ADMIN_USERNAME:-}
+      PLEROMA_ADMIN_USER_EMAIL: ${PLEROMA_ADMIN_USER_EMAIL:-}
+    command: ["setup"]
     volumes:
       - ./pleroma_config:/opt/pleroma/config
       - ./pleroma_modules:${PLEROMA_MODULES_DIR:-/opt/pleroma/instance/modules}

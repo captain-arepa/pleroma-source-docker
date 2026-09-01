@@ -9,10 +9,12 @@ It builds a container from the Pleroma source repository, runs PostgreSQL in a s
 1. Copy [.env.example](.env.example) to `.env` and set your domain plus database password.
 2. Build the image with `docker compose build`.
 3. Start PostgreSQL with `docker compose up -d db`.
-4. Run `docker compose run --rm pleroma setup` to generate the config, create the database, run migrations, seed in-database configuration when `PLEROMA_DB_CONFIGURABLE=Y`, and optionally create the first admin user.
+4. Run `docker compose --profile setup run --rm setup` to generate the config, create the database, run migrations, seed in-database configuration when `PLEROMA_DB_CONFIGURABLE=Y`, and optionally create the first admin user.
 5. Start the full stack with `docker compose up -d`.
 
 If you run `docker compose up` before step 4, the Pleroma container will stop with a setup reminder instead of crash-looping.
+
+The one-shot `setup` service is only enabled through the `setup` profile so it does not start during the normal app launch.
 
 ## Optional Frontend
 
