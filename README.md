@@ -26,9 +26,11 @@ The frontend container builds the selected Pleroma-FE repo/ref and serves the st
 
 Custom Elixir modules, including MRF policies, are loaded from `PLEROMA_MODULES_DIR`. By default, the stack mounts `./pleroma_modules` into `/opt/pleroma/instance/modules` inside the container.
 
+That directory is compiled at startup, so keep only `.ex` source files there. Do not place Markdown or other non-Elixir files in it, or the app will fail to boot.
+
 If your custom module is source-only, put it under that directory and make sure it is compiled into the runtime module path you deploy. If you package modules into the image instead, rebuild the backend image after each change.
 
-There is a minimal example policy in [pleroma_modules/noop_policy.ex](pleroma_modules/noop_policy.ex) and a short usage note in [pleroma_modules/README.md](pleroma_modules/README.md).
+There is a minimal example policy in [pleroma_modules/noop_policy.ex](pleroma_modules/noop_policy.ex).
 
 ## Storage Layout
 
