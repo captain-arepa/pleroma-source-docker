@@ -33,6 +33,7 @@ services:
       PLEROMA_HOSTNAME: ${PLEROMA_HOSTNAME:-pleroma.example.com}
       PLEROMA_INSTANCE_NAME: ${PLEROMA_INSTANCE_NAME:-Pleroma}
       PLEROMA_DEFAULT_LOCALE: ${PLEROMA_DEFAULT_LOCALE:-en}
+      PLEROMA_MODULES_DIR: ${PLEROMA_MODULES_DIR:-/opt/pleroma/instance/modules}
       PLEROMA_ADMIN_EMAIL: ${PLEROMA_ADMIN_EMAIL:-}
       PLEROMA_NOTIFY_EMAIL: ${PLEROMA_NOTIFY_EMAIL:-}
       PLEROMA_DB_HOST: ${PLEROMA_DB_HOST:-db}
@@ -55,6 +56,7 @@ services:
       - "4000:4000"
     volumes:
       - ./pleroma_config:/opt/pleroma/config
+      - ./pleroma_modules:${PLEROMA_MODULES_DIR:-/opt/pleroma/instance/modules}
       - ./pleroma_data:/var/lib/pleroma
 
   # frontend:

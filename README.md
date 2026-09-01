@@ -22,6 +22,12 @@ docker compose --profile frontend up -d frontend
 
 The frontend container builds the selected Pleroma-FE repo/ref and serves the static output on port `8080`.
 
+## Custom Modules
+
+Custom Elixir modules, including MRF policies, are loaded from `PLEROMA_MODULES_DIR`. By default, the stack mounts `./pleroma_modules` into `/opt/pleroma/instance/modules` inside the container.
+
+If your custom module is source-only, put it under that directory and make sure it is compiled into the runtime module path you deploy. If you package modules into the image instead, rebuild the backend image after each change.
+
 ## Setup Variables
 
 The setup command reads its values from environment variables. At minimum, set `PLEROMA_HOSTNAME`, `PLEROMA_DEFAULT_LOCALE`, and `POSTGRES_PASSWORD`. If you want the setup command to create the first admin user automatically, set `PLEROMA_BOOTSTRAP_ADMIN=Y` together with `PLEROMA_ADMIN_USERNAME` and `PLEROMA_ADMIN_USER_EMAIL`.

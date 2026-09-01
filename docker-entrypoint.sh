@@ -3,13 +3,15 @@ set -eu
 
 cd /opt/pleroma
 
-chown -R pleroma:pleroma /opt/pleroma/config /var/lib/pleroma /tmp/mix /tmp/hex /tmp/rebar3 2>/dev/null || true
+chown -R pleroma:pleroma /opt/pleroma/config /opt/pleroma/instance /var/lib/pleroma /tmp/mix /tmp/hex /tmp/rebar3 2>/dev/null || true
 
 export HOME=/var/lib/pleroma
 
 if [ -d /tmp/pleroma-default-config ]; then
     cp -n /tmp/pleroma-default-config/*.exs config/
 fi
+
+mkdir -p /opt/pleroma/instance/modules
 
 if [ "${1:-}" = "setup" ]; then
     shift
