@@ -28,6 +28,8 @@ Custom Elixir modules, including MRF policies, are loaded from `PLEROMA_MODULES_
 
 If your custom module is source-only, put it under that directory and make sure it is compiled into the runtime module path you deploy. If you package modules into the image instead, rebuild the backend image after each change.
 
+There is a minimal example policy in [pleroma_modules/noop_policy.ex](pleroma_modules/noop_policy.ex) and a short usage note in [pleroma_modules/README.md](pleroma_modules/README.md).
+
 ## Setup Variables
 
 The setup command reads its values from environment variables. At minimum, set `PLEROMA_HOSTNAME`, `PLEROMA_DEFAULT_LOCALE`, and `POSTGRES_PASSWORD`. If you want the setup command to create the first admin user automatically, set `PLEROMA_BOOTSTRAP_ADMIN=Y` together with `PLEROMA_ADMIN_USERNAME` and `PLEROMA_ADMIN_USER_EMAIL`.
