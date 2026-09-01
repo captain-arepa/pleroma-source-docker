@@ -57,7 +57,8 @@ services:
     volumes:
       - ./pleroma_config:/opt/pleroma/config
       - ./pleroma_modules:${PLEROMA_MODULES_DIR:-/opt/pleroma/instance/modules}
-      - ./pleroma_data:/var/lib/pleroma
+      - ./pleroma_uploads:${PLEROMA_UPLOADS_DIR:-/var/lib/pleroma/uploads}
+      - ./pleroma_static:${PLEROMA_STATIC_DIR:-/var/lib/pleroma/static}
 
   # frontend:
   #   profiles:
@@ -75,4 +76,3 @@ services:
 volumes:
   postgres_data:
   pleroma_config:
-  pleroma_data:

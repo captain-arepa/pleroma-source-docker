@@ -30,6 +30,12 @@ If your custom module is source-only, put it under that directory and make sure 
 
 There is a minimal example policy in [pleroma_modules/noop_policy.ex](pleroma_modules/noop_policy.ex) and a short usage note in [pleroma_modules/README.md](pleroma_modules/README.md).
 
+## Storage Layout
+
+- `./pleroma_uploads` stores uploaded media and maps to `PLEROMA_UPLOADS_DIR`.
+- `./pleroma_static` stores the instance static directory and maps to `PLEROMA_STATIC_DIR`.
+- Put custom HTML files, logo assets, and other directly served files in `./pleroma_static`.
+
 ## Setup Variables
 
 The setup command reads its values from environment variables. At minimum, set `PLEROMA_HOSTNAME`, `PLEROMA_DEFAULT_LOCALE`, and `POSTGRES_PASSWORD`. If you want the setup command to create the first admin user automatically, set `PLEROMA_BOOTSTRAP_ADMIN=Y` together with `PLEROMA_ADMIN_USERNAME` and `PLEROMA_ADMIN_USER_EMAIL`.
@@ -41,7 +47,8 @@ The setup command reads its values from environment variables. At minimum, set `
 - `frontend` optionally builds and serves a custom Pleroma-FE instance.
 - `setup` is handled by the same container image and can generate the initial config non-interactively.
 - `pleroma_config` stores the generated configuration.
-- `pleroma_data` stores uploads and application data.
+- `pleroma_uploads` stores uploaded media.
+- `pleroma_static` stores custom HTML and other static files.
 
 ## After Startup
 

@@ -1,4 +1,6 @@
 .env
 /postgres_data
 /pleroma_config
+/pleroma_uploads
+/pleroma_static
 /pleroma_data
