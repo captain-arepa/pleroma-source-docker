@@ -49,4 +49,3 @@ Create your first admin user with:
 docker compose exec pleroma mix pleroma.user new <username> <email> --admin
 ```
 
-If you want, the next step can be adding a reverse proxy container or an nginx config that sits in front of Pleroma.
