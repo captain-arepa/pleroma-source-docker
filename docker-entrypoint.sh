@@ -24,7 +24,7 @@ Missing /opt/pleroma/config/prod.secret.exs.
 Run the setup command first:
     docker compose run --rm pleroma setup
 EOF
-    exit 1
+    exit 0
 fi
 
 mix ecto.create || true

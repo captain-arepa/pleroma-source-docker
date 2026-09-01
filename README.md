@@ -12,6 +12,8 @@ It builds a container from the Pleroma source repository, runs PostgreSQL in a s
 4. Run `docker compose run --rm pleroma setup` to generate the config, create the database, run migrations, seed in-database configuration when `PLEROMA_DB_CONFIGURABLE=Y`, and optionally create the first admin user.
 5. Start the full stack with `docker compose up -d`.
 
+If you run `docker compose up` before step 4, the Pleroma container will stop with a setup reminder instead of crash-looping.
+
 ## Optional Frontend
 
 If you want a custom Pleroma-FE build, set `PLEROMA_FE_REPO` and `PLEROMA_FE_REF`, then start the optional frontend profile with:
